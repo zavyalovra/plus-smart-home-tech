@@ -3,9 +3,19 @@ package ru.yandex.practicum.telemetry.collector.service.handler.sensor;
 import org.apache.avro.specific.SpecificRecordBase;
 import ru.yandex.practicum.kafka.telemetry.event.SensorEventAvro;
 import ru.yandex.practicum.telemetry.collector.model.SensorEvent;
+import ru.yandex.practicum.telemetry.collector.service.KafkaEventProducer;
 import ru.yandex.practicum.telemetry.collector.service.handler.SensorEventHandler;
+import ru.yandex.practicum.telemetry.collector.utils.CollectorKafkaProperties;
 
 public abstract class BaseSensorEventHandler<T extends SpecificRecordBase> implements SensorEventHandler {
+
+    private final KafkaEventProducer producer;
+    private final String sensorsEventsTopic;
+
+    public BaseSensorEventHandler(KafkaEventProducer producer, CollectorKafkaProperties properties) {
+        this.producer = producer;
+        this.sensorsEventsTopic = properties.getTopics().getSensors();
+    }
     /* Маппер события
      * от датчика в формате Avro
      */
@@ -31,7 +41,7 @@ public abstract class BaseSensorEventHandler<T extends SpecificRecordBase> imple
                 .setPayload(payload)
                 .build();
 
-        // отправка данных в топик Kafka
-        producer.send(eventAvro, event.getHubId(), event.getTimestamp(), SENSORS_EVENTS);
+        // отправка данных в топики Kafka
+        producer.send(eventAvro, event.getHubId(), event.getTimestamp(), sensorsEventsTopic);
     }
 }

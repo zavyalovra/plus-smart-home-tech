@@ -34,6 +34,21 @@
             <groupId>jakarta.validation</groupId>
             <artifactId>jakarta.validation-api</artifactId>
         </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <!--
+            Несмотря на то, что зависимость приходит транзистивно от avro-schemas,
+            работа collector зависит от этой зависимости полностью,
+            и если из avro-schemas зависимость когда-нибудь уберут,
+            то это не сломает работу collector.
+        -->
+        <dependency>
+            <groupId>org.apache.kafka</groupId>
+            <artifactId>kafka-clients</artifactId>
+        </dependency>
     </dependencies>
 
 </project>

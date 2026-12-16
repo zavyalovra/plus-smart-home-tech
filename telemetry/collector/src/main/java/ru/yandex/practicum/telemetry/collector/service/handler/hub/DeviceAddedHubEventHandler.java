@@ -7,6 +7,7 @@ import ru.yandex.practicum.telemetry.collector.model.DeviceAddedEvent;
 import ru.yandex.practicum.telemetry.collector.model.HubEvent;
 import ru.yandex.practicum.telemetry.collector.model.HubEventType;
 import ru.yandex.practicum.telemetry.collector.service.KafkaEventProducer;
+import ru.yandex.practicum.telemetry.collector.utils.CollectorKafkaProperties;
 import ru.yandex.practicum.telemetry.collector.utils.EnumMapper;
 
 /**
@@ -15,8 +16,8 @@ import ru.yandex.practicum.telemetry.collector.utils.EnumMapper;
 @Component(value = "DEVICE_ADDED_EVENT")
 public class DeviceAddedHubEventHandler extends BaseHubEventHandler<DeviceAddedEventAvro> {
 
-    public DeviceAddedHubEventHandler(KafkaEventProducer producer) {
-        super(producer);
+    public DeviceAddedHubEventHandler(KafkaEventProducer producer, CollectorKafkaProperties properties) {
+        super(producer, properties);
     }
 
     // базовый класс не реализует метод интерфейса, поэтому каждый конкретный хендлер обязан его переопределить

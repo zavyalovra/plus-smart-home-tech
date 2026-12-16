@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.List;
+
 @Getter
 @Setter
 @ToString(callSuper = true)
@@ -15,12 +17,11 @@ public class ScenarioAddedEvent extends HubEvent {
     private String name;
 
     @NotNull
-    private ConditionType conditionType;
+    private List<ConditionType> conditionType;
 
     @NotNull
-    private ConditionOperation operation;
+    private List<ConditionOperation> operation;
 
-    @NotNull
     private boolean value;
 
     @Override

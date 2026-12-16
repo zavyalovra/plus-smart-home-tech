@@ -13,8 +13,7 @@ public final class EnumMapper {
             throw new IllegalArgumentException(
                     "Нет подходящей константы " + targetType.getSimpleName()
                             + " для значения " + source.getClass().getSimpleName()
-                            + "." + source.name(),
-                    e
+                            + "." + source.name(), e
             );
         }
     }
