@@ -1,4 +1,4 @@
-package ru.yandex.practicum.telemetry.collector.model;
+package ru.yandex.practicum.telemetry.collector.model.sensor;
 
 public enum SensorEventType {
     MOTION_SENSOR_EVENT,

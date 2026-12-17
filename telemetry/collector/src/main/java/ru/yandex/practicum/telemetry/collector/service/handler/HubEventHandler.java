@@ -1,7 +1,7 @@
 package ru.yandex.practicum.telemetry.collector.service.handler;
 
-import ru.yandex.practicum.telemetry.collector.model.HubEvent;
-import ru.yandex.practicum.telemetry.collector.model.HubEventType;
+import ru.yandex.practicum.telemetry.collector.model.hub.HubEvent;
+import ru.yandex.practicum.telemetry.collector.model.hub.HubEventType;
 
 /* Интерфейс всех хендлеров для SensorEvent событий
  * Благодаря ему, мы сможем внедрить все хендлеры в виде списка

@@ -1,4 +1,4 @@
-package ru.yandex.practicum.telemetry.collector.model;
+package ru.yandex.practicum.telemetry.collector.model.sensor;
 
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
@@ -8,16 +8,16 @@ import lombok.ToString;
 @Getter
 @Setter
 @ToString(callSuper = true)
-public class ClimateSensorEvent extends SensorEvent {
+public class ClimateSensor extends SensorEvent {
 
     @NotNull
-    int temperatureC;
+    private int temperatureC;
 
     @NotNull
-    int humidity;
+    private int humidity;
 
     @NotNull
-    int co2Level;
+    private int co2Level;
 
     @Override
     public SensorEventType getType() {

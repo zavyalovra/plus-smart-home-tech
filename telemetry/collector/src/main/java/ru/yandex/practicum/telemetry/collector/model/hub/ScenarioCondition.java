@@ -1,4 +1,4 @@
-package ru.yandex.practicum.telemetry.collector.model;
+package ru.yandex.practicum.telemetry.collector.model.hub;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -9,13 +9,16 @@ import lombok.ToString;
 @Getter
 @Setter
 @ToString(callSuper = true)
-public class DeviceAction {
+public class ScenarioCondition {
 
     @NotBlank
     private String sensorId;
 
     @NotNull
-    private ActionType type;
+    private ConditionType type;
 
-    private Integer value;
+    @NotNull
+    private ConditionOperation operation;
+
+    private Object value;
 }

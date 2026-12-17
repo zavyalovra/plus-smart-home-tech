@@ -2,7 +2,7 @@ package ru.yandex.practicum.telemetry.collector.service.handler.sensor;
 
 import org.apache.avro.specific.SpecificRecordBase;
 import ru.yandex.practicum.kafka.telemetry.event.SensorEventAvro;
-import ru.yandex.practicum.telemetry.collector.model.SensorEvent;
+import ru.yandex.practicum.telemetry.collector.model.sensor.SensorEvent;
 import ru.yandex.practicum.telemetry.collector.service.KafkaEventProducer;
 import ru.yandex.practicum.telemetry.collector.service.handler.SensorEventHandler;
 import ru.yandex.practicum.telemetry.collector.utils.CollectorKafkaProperties;
@@ -22,7 +22,7 @@ public abstract class BaseSensorEventHandler<T extends SpecificRecordBase> imple
     protected abstract T mapToAvro(SensorEvent event);
 
     /* Обрабатывает события от датчика,
-     * и сохраняет в топик Kafka
+     * и сохраняет в топиках Kafka
      */
     @Override
     public void handle(SensorEvent event) {
