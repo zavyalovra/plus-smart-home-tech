@@ -14,7 +14,7 @@ import java.util.List;
 /**
  * Обработчик события
  */
-@Component(value = "SCENARIO_ADDED_EVENT")
+@Component(value = "SCENARIO_ADDED")
 public class ScenarioAddedHubEventHandler extends BaseHubEventHandler<ScenarioAddedEventAvro> {
 
     public ScenarioAddedHubEventHandler(KafkaEventProducer producer, CollectorKafkaProperties properties) {
@@ -24,7 +24,7 @@ public class ScenarioAddedHubEventHandler extends BaseHubEventHandler<ScenarioAd
     // базовый класс не реализует метод интерфейса, поэтому каждый конкретный хендлер обязан его переопределить
     @Override
     public HubEventType getMessageType() {
-        return HubEventType.SCENARIO_ADDED_EVENT;
+        return HubEventType.SCENARIO_ADDED;
     }
 
     @Override

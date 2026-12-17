@@ -11,7 +11,7 @@ import ru.yandex.practicum.telemetry.collector.utils.CollectorKafkaProperties;
 /**
  * Обработчик события
  */
-@Component(value = "DEVICE_REMOVED_EVENT")
+@Component(value = "DEVICE_REMOVED")
 public class DeviceRemovedHubEventHandler extends BaseHubEventHandler<DeviceRemovedEventAvro> {
 
     public DeviceRemovedHubEventHandler(KafkaEventProducer producer, CollectorKafkaProperties properties) {
@@ -21,7 +21,7 @@ public class DeviceRemovedHubEventHandler extends BaseHubEventHandler<DeviceRemo
     // базовый класс не реализует метод интерфейса, поэтому каждый конкретный хендлер обязан его переопределить
     @Override
     public HubEventType getMessageType() {
-        return HubEventType.DEVICE_REMOVED_EVENT;
+        return HubEventType.DEVICE_REMOVED;
     }
 
     @Override

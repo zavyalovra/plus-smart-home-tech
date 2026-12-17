@@ -13,7 +13,7 @@ import ru.yandex.practicum.telemetry.collector.utils.EnumMapper;
 /**
  * Обработчик события
  */
-@Component(value = "DEVICE_ADDED_EVENT")
+@Component(value = "DEVICE_ADDED")
 public class DeviceAddedHubEventHandler extends BaseHubEventHandler<DeviceAddedEventAvro> {
 
     public DeviceAddedHubEventHandler(KafkaEventProducer producer, CollectorKafkaProperties properties) {
@@ -23,7 +23,7 @@ public class DeviceAddedHubEventHandler extends BaseHubEventHandler<DeviceAddedE
     // базовый класс не реализует метод интерфейса, поэтому каждый конкретный хендлер обязан его переопределить
     @Override
     public HubEventType getMessageType() {
-        return HubEventType.DEVICE_ADDED_EVENT;
+        return HubEventType.DEVICE_ADDED;
     }
 
     @Override
