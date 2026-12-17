@@ -9,7 +9,7 @@ import ru.yandex.practicum.telemetry.collector.service.KafkaEventProducer;
 import ru.yandex.practicum.telemetry.collector.utils.CollectorKafkaProperties;
 
 /**
- * Обработчик события от датчика климата
+ * Обработчик события
  */
 @Component(value = "DEVICE_REMOVED_EVENT")
 public class DeviceRemovedHubEventHandler extends BaseHubEventHandler<DeviceRemovedEventAvro> {

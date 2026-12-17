@@ -11,7 +11,7 @@ import ru.yandex.practicum.telemetry.collector.utils.CollectorKafkaProperties;
 import ru.yandex.practicum.telemetry.collector.utils.EnumMapper;
 
 /**
- * Обработчик события от датчика климата
+ * Обработчик события
  */
 @Component(value = "DEVICE_ADDED_EVENT")
 public class DeviceAddedHubEventHandler extends BaseHubEventHandler<DeviceAddedEventAvro> {

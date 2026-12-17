@@ -17,12 +17,10 @@ public class ScenarioAddedEvent extends HubEvent {
     private String name;
 
     @NotNull
-    private List<ConditionType> conditionType;
+    private List<ScenarioCondition> conditions;
 
     @NotNull
-    private List<ConditionOperation> operation;
-
-    private boolean value;
+    private List<DeviceAction> actions;
 
     @Override
     public HubEventType getType() {

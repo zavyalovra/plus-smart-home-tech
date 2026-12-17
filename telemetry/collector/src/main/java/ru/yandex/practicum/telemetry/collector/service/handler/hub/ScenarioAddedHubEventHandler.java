@@ -12,7 +12,7 @@ import ru.yandex.practicum.telemetry.collector.utils.EnumMapper;
 import java.util.List;
 
 /**
- * Обработчик события от датчика климата
+ * Обработчик события
  */
 @Component(value = "SCENARIO_ADDED_EVENT")
 public class ScenarioAddedHubEventHandler extends BaseHubEventHandler<ScenarioAddedEventAvro> {
@@ -34,9 +34,9 @@ public class ScenarioAddedHubEventHandler extends BaseHubEventHandler<ScenarioAd
          */
         ScenarioAddedEvent scenarioAddedEvent = (ScenarioAddedEvent) event;
 
-        List<ScenarioConditionAvro> conditions = scenarioAddedEvent.getConditionType().stream()
+        List<ScenarioConditionAvro> conditions = scenarioAddedEvent.getConditions().stream()
                 .map(condition -> ScenarioConditionAvro.newBuilder()
-                        .setSensorId(condition.get)
+                        .setSensorId(condition.getSensorId())
                         .setType(EnumMapper.map(condition.getType(), ConditionTypeAvro.class))
                         .setOperation(EnumMapper.map(condition.getOperation(), ConditionOperationAvro.class))
                         .setValue(condition.getValue())
@@ -56,6 +56,5 @@ public class ScenarioAddedHubEventHandler extends BaseHubEventHandler<ScenarioAd
                 .setConditions(conditions)
                 .setActions(actions)
                 .build();
-    }
     }
 }
