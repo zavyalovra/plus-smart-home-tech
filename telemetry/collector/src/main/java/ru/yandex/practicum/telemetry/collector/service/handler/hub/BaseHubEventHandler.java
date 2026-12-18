@@ -18,10 +18,10 @@ public abstract class BaseHubEventHandler<T extends SpecificRecordBase> implemen
         this.hubEventsTopic = properties.getTopics().getHubs();
     }
 
-    @Override
-    public HubEventType getMessageType() {
-        throw new UnsupportedOperationException("Должен быть определен обработчиком");
-    }
+    /* метод абстрактный,
+       чтобы компилятор не дал забыть об его переопределении в классах-наследниках
+     */
+    public abstract HubEventType getMessageType();
 
     /* Маппер события
      * от hub'а в формате Avro

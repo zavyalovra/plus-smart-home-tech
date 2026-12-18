@@ -1,5 +1,6 @@
 package ru.yandex.practicum.telemetry.collector.service;
 
+import jakarta.annotation.PreDestroy;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.avro.specific.SpecificRecordBase;
@@ -33,5 +34,11 @@ public class KafkaEventProducer {
                         metadata.topic(), metadata.partition(), metadata.offset());
             }
         });
+    }
+
+    @PreDestroy
+    public void flush() {
+        log.info("Сброс буфера Kafka-продюсера перед закрытием");
+        producer.flush();
     }
 }

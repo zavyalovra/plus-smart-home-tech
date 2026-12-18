@@ -2,9 +2,7 @@ package ru.yandex.practicum.telemetry.collector.service.handler.hub;
 
 import org.springframework.stereotype.Component;
 import ru.yandex.practicum.kafka.telemetry.event.*;
-import ru.yandex.practicum.telemetry.collector.model.hub.HubEvent;
-import ru.yandex.practicum.telemetry.collector.model.hub.HubEventType;
-import ru.yandex.practicum.telemetry.collector.model.hub.ScenarioAddedEvent;
+import ru.yandex.practicum.telemetry.collector.model.hub.*;
 import ru.yandex.practicum.telemetry.collector.service.KafkaEventProducer;
 import ru.yandex.practicum.telemetry.collector.utils.CollectorKafkaProperties;
 import ru.yandex.practicum.telemetry.collector.utils.EnumMapper;
@@ -39,7 +37,7 @@ public class ScenarioAddedHubEventHandler extends BaseHubEventHandler<ScenarioAd
                         .setSensorId(condition.getSensorId())
                         .setType(EnumMapper.map(condition.getType(), ConditionTypeAvro.class))
                         .setOperation(EnumMapper.map(condition.getOperation(), ConditionOperationAvro.class))
-                        .setValue(condition.getValue())
+                        .setValue(toAvroValue(condition))
                         .build())
                 .toList();
 
@@ -56,5 +54,28 @@ public class ScenarioAddedHubEventHandler extends BaseHubEventHandler<ScenarioAd
                 .setConditions(conditions)
                 .setActions(actions)
                 .build();
+    }
+
+    /* При кодировании в бинарные форматы типы нужно различать.
+       Метод проверяет тип значения и преобразует его перед записью
+     */
+    private static Object toAvroValue(ScenarioCondition condition) {
+        if (condition.getValue() == null) {
+            return null;
+        }
+        int value = (Integer) condition.getValue();
+
+        if (condition.getType().equals(ConditionType.MOTION) || condition.getType().equals(ConditionType.SWITCH)) {
+            switch (value) {
+                case 0:
+                    return Boolean.FALSE;
+                case 1:
+                    return Boolean.TRUE;
+                default:
+                    throw new IllegalArgumentException(
+                            "Для типа " + condition.getType() + " ожидается 0 или 1, получено: " + value);
+            }
+        }
+        return value;
     }
 }
